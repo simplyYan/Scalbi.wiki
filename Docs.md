@@ -82,7 +82,7 @@ Here's a well-explained example of getting data from requests or forms (POST):
 To obtain information such as Connection Time to a URL, Network Ping, and Network Availability, you first need to create an instance of the Scaltrack type using the New() function. After that, you can use the methods associated with the Scaltrack fields.
 
 Here are some examples:
-```
+```golang
 package main
 
 import (
