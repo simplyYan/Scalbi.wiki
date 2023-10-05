@@ -77,3 +77,30 @@ Here's a well-explained example of getting data from requests or forms (POST):
     // Inicia o servidor na porta 3030
     app.Listen(":3030")
 ```
+To obtain information such as Connection Time to a URL, Network Ping, and Network Availability, you first need to create an instance of the Scaltrack type using the New() function. After that, you can use the methods associated with the Scaltrack fields.
+
+Here are some examples:
+```
+package main
+
+import (
+	"fmt"
+)
+
+func main() {
+	// Create a new instance of Scaltrack
+	s := Scaltrack.New()
+
+	// Uses the Time method of the URL field to measure the response time of a URL
+	duration := s.url.Time("http://example.com")
+	fmt.Printf("Tempo de resposta: %v\n", duration)
+
+	// Uses the Ping method of the Net field to check internet connectivity
+	pingStatus := s.net.Ping()
+	fmt.Printf("Status do Ping: %s\n", pingStatus)
+
+	// Uses the Status method of the URL field to check the status of a URL
+	urlStatus := s.url.Status("http://example.com")
+	fmt.Printf("Status do URL: %s\n", urlStatus)
+}
+```
