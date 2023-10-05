@@ -43,3 +43,37 @@ if (sca.send) {
 }
 
 ```
+## Reading values from forms/requests
+Here's a well-explained example of getting data from requests or forms (POST):
+
+```
+    scal := NewScalbi()
+
+    app := fiber.New()
+
+    app.Post("/", func(c *fiber.Ctx) error {
+        name := c.FormValue("name")
+        pwd := c.FormValue("pwd")
+
+        // Renderiza os valores usando Scalbi
+        nome := scal.Render("nome", name)
+        password := scal.Render("senha", pwd)
+
+        // Define os valores no contexto para serem usados no modelo HTML
+        c.Locals("Nome", nome)
+        c.Locals("Senha", password)
+
+        // Renderiza o modelo HTML
+        return c.Render("template.html", fiber.Map{})
+    })
+
+    // Rota para renderizar o modelo HTML
+    app.Get("/view", func(c *fiber.Ctx) error {
+        return c.Render("template.html", fiber.Map{})
+    })
+
+    app.Static("/", "./public") // Pasta "public" contém o arquivo template.html
+
+    // Inicia o servidor na porta 3030
+    app.Listen(":3030")
+```
