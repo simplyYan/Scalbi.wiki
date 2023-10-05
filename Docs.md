@@ -1,7 +1,7 @@
 ## Starting with Scalbi
 First of all, you need to have HTML files.
 If you do, you'll need to get the name of each one, as you'll need to pass this on to Scalbi's settings. Scalbi is compatible with any and all Go frameworks, and your application won't change much in different frameworks, but in this example we're going to use Fiber. Here's how to get started:
-```
+```golang
     app := fiber.New() //New instance
 
     // New route
@@ -23,7 +23,7 @@ Now it's ready. You can now access the files/directories using the names you pas
 
 ## Sending requests
 By adding Scalbi's JavaScript API to your HTML, you can create requests more easily, securely and quickly. Here's an example:
-```
+```javascript
 // Create a Scalbi instance with the defined server URL
 const sca = new Scalbi('http://localhost:8080/api/endpoint');
 
