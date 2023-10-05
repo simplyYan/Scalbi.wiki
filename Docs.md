@@ -46,7 +46,7 @@ if (sca.send) {
 ## Reading values from forms/requests
 Here's a well-explained example of getting data from requests or forms (POST):
 
-```
+```golang
     scal := NewScalbi()
 
     app := fiber.New()
