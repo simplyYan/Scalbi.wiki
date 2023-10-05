@@ -55,26 +55,26 @@ Here's a well-explained example of getting data from requests or forms (POST):
         name := c.FormValue("name")
         pwd := c.FormValue("pwd")
 
-        // Renderiza os valores usando Scalbi
+        // Render values using Scalbi
         nome := scal.Render("nome", name)
         password := scal.Render("senha", pwd)
 
-        // Define os valores no contexto para serem usados no modelo HTML
+        // Defines the values in the context to be used in the HTML template
         c.Locals("Nome", nome)
         c.Locals("Senha", password)
 
-        // Renderiza o modelo HTML
+        // Render the HTML model
         return c.Render("template.html", fiber.Map{})
     })
 
-    // Rota para renderizar o modelo HTML
+    // Route to render the HTML model
     app.Get("/view", func(c *fiber.Ctx) error {
         return c.Render("template.html", fiber.Map{})
     })
 
     app.Static("/", "./public") // Pasta "public" contém o arquivo template.html
 
-    // Inicia o servidor na porta 3030
+    // Starts the server on port 3030
     app.Listen(":3030")
 ```
 
