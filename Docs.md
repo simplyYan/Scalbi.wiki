@@ -1,3 +1,5 @@
+![Scalbi by Wesley Yan Soares Brehmer](https://raw.githubusercontent.com/simplyYan/Scalbi/main/scalbi.logo.header.png)
+------
 ## Starting with Scalbi
 First of all, you need to have HTML files.
 If you do, you'll need to get the name of each one, as you'll need to pass this on to Scalbi's settings. Scalbi is compatible with any and all Go frameworks, and your application won't change much in different frameworks, but in this example we're going to use Fiber. Here's how to get started:
