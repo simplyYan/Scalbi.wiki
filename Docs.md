@@ -95,14 +95,14 @@ func main() {
 
 	// Uses the Time method of the URL field to measure the response time of a URL
 	duration := s.url.Time("http://example.com")
-	fmt.Printf("Tempo de resposta: %v\n", duration)
+	fmt.Printf("Response time: %v\n", duration)
 
 	// Uses the Ping method of the Net field to check internet connectivity
 	pingStatus := s.net.Ping()
-	fmt.Printf("Status do Ping: %s\n", pingStatus)
+	fmt.Printf("Ping Status: %s\n", pingStatus)
 
 	// Uses the Status method of the URL field to check the status of a URL
 	urlStatus := s.url.Status("http://example.com")
-	fmt.Printf("Status do URL: %s\n", urlStatus)
+	fmt.Printf("URL Status: %s\n", urlStatus)
 }
 ```
