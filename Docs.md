@@ -1,0 +1,45 @@
+## Starting with Scalbi
+First of all, you need to have HTML files.
+If you do, you'll need to get the name of each one, as you'll need to pass this on to Scalbi's settings. Scalbi is compatible with any and all Go frameworks, and your application won't change much in different frameworks, but in this example we're going to use Fiber. Here's how to get started:
+```
+    app := fiber.New() //New instance
+
+    // New route
+    app.Get("/", func(c *fiber.Ctx) error {
+        //Render settings (your HTML files)
+        data := map[string]string{
+            "home": "index.html", //Example html file, put yours here
+            "log":  "login.html", //Example html file, put yours here
+            "dash": "board.html", //Example html file, put yours here
+        }
+
+        return RenderHTML(c, data)
+    })
+
+    // Init server
+    app.Listen(":3030")
+```
+Now it's ready. You can now access the files/directories using the names you passed in. For example, in the example above, we created a directory called "home" which carries "index.html", so we could use our localhost, which in this case is "http://localhost:3030" and access this "index.html" with "http://localhost:3030/#home".
+
+## Sending requests
+By adding Scalbi's JavaScript API to your HTML, you can create requests more easily, securely and quickly. Here's an example:
+```
+// Create a Scalbi instance with the defined server URL
+const sca = new Scalbi('http://localhost:8080/api/endpoint');
+
+// Configure targets based on hashes
+sca.set({
+  home: 'index.html',
+  log: 'login.html',
+  dash: 'board.html',
+});
+
+// Send data to the server using the "send" function (if the server URL is set)
+if (sca.send) {
+  const dados = {
+    campo: 'Valor de exemplo', // Your details here
+  };
+  sca.send('POST', dados);
+}
+
+```
