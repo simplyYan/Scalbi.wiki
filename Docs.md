@@ -15,7 +15,7 @@ If you do, you'll need to get the name of each one, as you'll need to pass this 
             "dash": "board.html", //Example html file, put yours here
         }
 
-        return scalbi(c, data)
+        return scalbi.Server(c, data)
     })
 
     // Init server
