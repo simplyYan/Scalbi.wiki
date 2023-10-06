@@ -14,8 +14,8 @@ If you do, you'll need to get the name of each one, as you'll need to pass this 
             "log":  "login.html", //Example html file, put yours here
             "dash": "board.html", //Example html file, put yours here
         }
-
-        return scalbi.Server(c, data)
+	s := scalbi.newScal()
+        return s.Server(c, data)
     })
 
     // Init server
