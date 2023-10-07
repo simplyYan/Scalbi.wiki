@@ -121,30 +121,21 @@ Scalbi is compatible with any framework, that is, it is universal. Scalbi is bui
 package main
 
 import (
-	"net/http"
-
 	"github.com/gin-gonic/gin"
-	scalbi "github.com/simplyYan/Scalbi" // Make sure to import the "scalbi" package correctly
+	scalbi "github.com/simplyYan/Scalbi"
 )
 
 func main() {
 	r := gin.Default()
-
-	// Serve static files from the "static" directory
 	r.Static("/static", "./static")
-
-	// Route to render the HTML file
 	r.GET("/", func(c *gin.Context) {
 		data := map[string]string{
 			"home":  "static/test.html",
 			"about": "static/about.html",
 		}
 		s := scalbi.NewScal()
-		c.HTML(http.StatusOK, "index.html", gin.H{
-			"Content": s.Server(data),
-		})
+		s.Server(c.Writer, data)
 	})
-
 	r.Run(":8080")
 }
 
@@ -154,33 +145,23 @@ func main() {
 package main
 
 import (
-	"net/http"
-
-	"github.com/labstack/echo/v4"
-	"github.com/labstack/echo/v4/middleware"
-	scalbi "github.com/simplyYan/Scalbi" // Make sure to import the "scalbi" package correctly
+	"github.com/labstack/echo"
+	scalbi "github.com/simplyYan/Scalbi"
 )
 
 func main() {
 	e := echo.New()
-
-	// Middleware to serve static files from the "static" directory
-	e.Use(middleware.Static("/static"))
-
-	// Route to render the HTML file
+	e.Static("/static", "static")
 	e.GET("/", func(c echo.Context) error {
 		data := map[string]string{
 			"home":  "static/test.html",
 			"about": "static/about.html",
 		}
 		s := scalbi.NewScal()
-		return c.HTML(http.StatusOK, s.Server(data))
+		return s.Server(c.Response().Writer, data)
 	})
-
-	// Start the server on port 8080
 	e.Start(":8080")
 }
-
 ```
 - **FIBER:**
 ```golang
@@ -188,30 +169,22 @@ package main
 
 import (
 	"github.com/gofiber/fiber/v2"
-	"net/http"
-	"github.com/simplyYan/Scalbi" // Make sure to import the "scalbi" package correctly
+	scalbi "github.com/simplyYan/Scalbi"
 )
 
 func main() {
 	app := fiber.New()
-
-	// Serve static files from the "static" directory
 	app.Static("/static", "./static")
-
-	// Route to render the HTML file
 	app.Get("/", func(c *fiber.Ctx) error {
 		data := map[string]string{
 			"home":  "static/test.html",
 			"about": "static/about.html",
 		}
 		s := scalbi.NewScal()
-		return s.Server(data)
+		return s.Server(c.Response().BodyWriter(), data)
 	})
-
-	// Start the server on port 8080
 	app.Listen(":8080")
 }
-
 ```
 - **CHI:**
 ```golang
@@ -221,30 +194,22 @@ import (
 	"net/http"
 
 	"github.com/go-chi/chi"
-	"github.com/go-chi/chi/middleware"
-	scalbi "github.com/simplyYan/Scalbi" // Make sure to import the "scalbi" package correctly
+	scalbi "github.com/simplyYan/Scalbi"
 )
 
 func main() {
 	r := chi.NewRouter()
-
-	// Use middleware to serve static files from the "static" directory
-	r.Use(middleware.Static("/static"))
-
-	// Route to render the HTML file
+	r.Handle("/static/*", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
 	r.Get("/", func(w http.ResponseWriter, r *http.Request) {
 		data := map[string]string{
 			"home":  "static/test.html",
 			"about": "static/about.html",
 		}
 		s := scalbi.NewScal()
-		w.Header().Set("Content-Type", "text/html")
-		w.Write([]byte(s.Server(data)))
+		s.Server(w, data)
 	})
-
 	http.ListenAndServe(":8080", r)
 }
-
 ```
 - **BEEGO:**
 ```golang
@@ -252,41 +217,36 @@ package main
 
 import (
 	"github.com/astaxie/beego"
-	"net/http"
-	"github.com/simplyYan/Scalbi" // Make sure to import the "scalbi" package correctly
+	scalbi "github.com/simplyYan/Scalbi"
 )
-
-func main() {
-	beego.BConfig.WebConfig.StaticDir["/static"] = "static"
-
-	beego.Router("/", &MainController{})
-
-	beego.Run(":8080")
-}
 
 type MainController struct {
 	beego.Controller
 }
 
-func (c *MainController) Get() {
+func (this *MainController) Get() {
 	data := map[string]string{
 		"home":  "static/test.html",
 		"about": "static/about.html",
 	}
 	s := scalbi.NewScal()
-	c.Ctx.Output.Header("Content-Type", "text/html")
-	c.Ctx.Output.Body([]byte(s.Server(data)))
+	s.Server(this.Ctx.ResponseWriter, data)
 }
 
+func main() {
+	beego.SetStaticPath("/static", "static")
+	beego.Router("/", &MainController{})
+	beego.Run()
+}
 ```
 - **REVEL:**
 ```golang
+// controllers/app.go
 package controllers
 
 import (
 	"github.com/revel/revel"
-	"net/http"
-	"github.com/simplyYan/Scalbi" // Certifique-se de importar o pacote "scalbi" corretamente
+	scalbi "github.com/simplyYan/Scalbi"
 )
 
 type App struct {
@@ -295,11 +255,12 @@ type App struct {
 
 func (c App) Index() revel.Result {
 	data := map[string]string{
-		"home":  "static/test.html",
-		"about": "static/about.html",
+		"home":  "public/test.html",
+		"about": "public/about.html",
 	}
 	s := scalbi.NewScal()
-	return c.Render(s.Server(data))
+	s.Server(c.Response.Out, data)
+	return nil
 }
 
 ```
@@ -308,68 +269,56 @@ func (c App) Index() revel.Result {
 package main
 
 import (
-	"net/http"
-
 	"github.com/kataras/iris/v12"
-	"github.com/kataras/iris/v12/core/router"
-	scalbi "github.com/simplyYan/Scalbi" // Make sure to import the "scalbi" package correctly
+	scalbi "github.com/simplyYan/Scalbi"
 )
 
 func main() {
 	app := iris.New()
-
-	// Serve static files from the "static" directory
-	app.HandleDir("/static", "./static")
-
-	// Route to render the HTML file
+	app.HandleDir("/static", iris.Dir("./static"))
 	app.Get("/", func(ctx iris.Context) {
 		data := map[string]string{
 			"home":  "static/test.html",
 			"about": "static/about.html",
 		}
 		s := scalbi.NewScal()
-		ctx.ContentType("text/html")
-		ctx.WriteString(s.Server(data))
+		s.Server(ctx.ResponseWriter(), data)
 	})
-
-	// Start the server on port 8080
 	app.Run(iris.Addr(":8080"))
 }
-
 ```
 - **BUFFALO:**
 ```golang
-package main
+// actions/app.go
+package actions
 
 import (
-	"log"
-
 	"github.com/gobuffalo/buffalo"
-	"github.com/simplyYan/Scalbi" // Make sure to import the "scalbi" package correctly
+	scalbi "github.com/simplyYan/Scalbi"
 )
 
-func main() {
-	app := buffalo.New(buffalo.Options{
-		Env:         "development", // Set the environment
-		SessionName: "_myapp_session",
-	})
-
-	// Register a route to serve static files
-	app.ServeFiles("/static", http.Dir("static"))
-
-	// Route to render the HTML file
-	app.GET("/", func(c buffalo.Context) error {
-		data := map[string]string{
-			"home":  "static/test.html",
-			"about": "static/about.html",
-		}
-		s := scalbi.NewScal()
-		return c.Render(200, r.HTML(s.Server(data)))
-	})
-
-	if err := app.Serve(); err != nil {
-		log.Fatal(err)
+func HomeHandler(c buffalo.Context) error {
+	data := map[string]string{
+		"home":  "public/test.html",
+		"about": "public/about.html",
 	}
+	s := scalbi.NewScal()
+	s.Server(c.Response(), data)
+	return nil
+}
+
+// actions/render.go
+func init() {
+	buffalo.Grifts(actions.App())
+}
+
+// app.go
+func App() *buffalo.App {
+	if app == nil {
+		app = buffalo.New(buffalo.Options{})
+		app.GET("/", HomeHandler)
+	}
+	return app
 }
 ```
 - **GORILLA MUX:**
@@ -380,29 +329,20 @@ import (
 	"net/http"
 
 	"github.com/gorilla/mux"
-	scalbi "github.com/simplyYan/Scalbi" // Make sure to import the "scalbi" package correctly
+	scalbi "github.com/simplyYan/Scalbi"
 )
 
 func main() {
 	r := mux.NewRouter()
-
-	// Route to serve static files
 	r.PathPrefix("/static/").Handler(http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
-
-	// Route to render the HTML file
 	r.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		data := map[string]string{
 			"home":  "static/test.html",
 			"about": "static/about.html",
 		}
 		s := scalbi.NewScal()
-		w.Header().Set("Content-Type", "text/html")
-		w.Write([]byte(s.Server(data)))
+		s.Server(w, data)
 	})
-
-	http.Handle("/", r)
-
-	// Start the server on port 8080
-	http.ListenAndServe(":8080", nil)
+	http.ListenAndServe(":8080", r)
 }
 ```
