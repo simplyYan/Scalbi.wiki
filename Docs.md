@@ -9,7 +9,7 @@ package main
 import (
 	"net/http"
 
-	scalbi "github.com/simplyYan/Scalbi" // substitua pelo caminho correto do seu pacote
+	scalbi "github.com/simplyYan/Scalbi" // import scalbi
 )
 
 func main() {
@@ -132,10 +132,10 @@ func main() {
 	app.Get("/", func(c *fiber.Ctx) error {
 		s := scalbi.NewScal()
 		data := map[string]string{
-			"home": "test.html", // substitua pela sua própria chave e valor
+			"home": "test.html", // define your html files here and the route names
 		}
 		err := s.Server(c.SendString, data)
-		c.Type("html") // Define o tipo de conteúdo da resposta para text/html
+		c.Type("html") // Sets the response content type to text/html
 		return err
 	})
 
