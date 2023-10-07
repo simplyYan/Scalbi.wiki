@@ -122,24 +122,29 @@ package main
 
 import (
 	"github.com/gofiber/fiber/v2"
-	scalbi "github.com/simplyYan/Scalbi" //import scalbi
+	scalbi "github.com/simplyYan/Scalbi" // substitua pelo caminho correto do seu pacote
 )
 
 func main() {
 	app := fiber.New()
+	app.Static("/", "./")
 
 	app.Get("/", func(c *fiber.Ctx) error {
 		s := scalbi.NewScal()
 		data := map[string]string{
-			"name": "htmlfile", // put your html files here and name the routes
+			"home": "test.html", // substitua pela sua própria chave e valor
 		}
-		return s.Server(c.SendString, data)
+		err := s.Server(c.SendString, data)
+		c.Type("html") // Define o tipo de conteúdo da resposta para text/html
+		return err
 	})
 
 	app.Listen(":3000")
 }
 
+
 ```
+**The Fiber code is tested and 100% created by me, while the codes below with other frameworks were generated with an AI based on GPT-4 that received training on the Scalbi framework, and are not tested.**
 ----------
 - **GIN:**
 ```golang
