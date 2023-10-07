@@ -2,24 +2,30 @@
 ------
 ## Starting with Scalbi
 First of all, you need to have HTML files.
-If you do, you'll need to get the name of each one, as you'll need to pass this on to Scalbi's settings. Scalbi is compatible with any and all Go frameworks, and your application won't change much in different frameworks, but in this example we're going to use Fiber. Here's how to get started:
+If you do, you'll need to get the name of each one, as you'll need to pass this on to Scalbi's settings. Scalbi is compatible with any and all Go frameworks, and your application won't change much in different frameworks, but in this example we're going to use `net/http`. Here's how to get started:
 ```golang
-    app := fiber.New() //New instance
+package main
 
-    // New route
-    app.Get("/", func(c *fiber.Ctx) error {
-        //Render settings (your HTML files)
-        data := map[string]string{
-            "home": "index.html", //Example html file, put yours here
-            "log":  "login.html", //Example html file, put yours here
-            "dash": "board.html", //Example html file, put yours here
-        }
-	s := scalbi.newScal()
-        return s.Server(c, data)
-    })
+import (
+	"net/http"
 
-    // Init server
-    app.Listen(":3030")
+	scalbi "github.com/simplyYan/Scalbi" // substitua pelo caminho correto do seu pacote
+)
+
+func main() {
+	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
+
+	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		data := map[string]string{
+			"home": "static/test.html",
+		}
+		s := scalbi.NewScal()
+		s.Server(w, data)
+	})
+
+	http.ListenAndServe(":8080", nil)
+}
+
 ```
 Now it's ready. You can now access the files/directories using the names you passed in. For example, in the example above, we created a directory called "home" which carries "index.html", so we could use our localhost, which in this case is "http://localhost:3030" and access this "index.html" with "http://localhost:3030/#home".
 
