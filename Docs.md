@@ -122,7 +122,7 @@ package main
 
 import (
 	"github.com/gofiber/fiber/v2"
-	scalbi "github.com/simplyYan/Scalbi" // substitua pelo caminho correto do seu pacote
+	scalbi "github.com/simplyYan/Scalbi" //import scalbi
 )
 
 func main() {
@@ -131,7 +131,7 @@ func main() {
 	app.Get("/", func(c *fiber.Ctx) error {
 		s := scalbi.NewScal()
 		data := map[string]string{
-			"chave": "valor", // substitua pela sua própria chave e valor
+			"name": "htmlfile", // put your html files here and name the routes
 		}
 		return s.Server(c.SendString, data)
 	})
