@@ -115,7 +115,32 @@ func main() {
 }
 ```
 ## Examples with other frameworks
-Scalbi is compatible with any framework, that is, it is universal. Scalbi is built with just pure Go and its native libraries, without using external libraries, and this makes it even faster, in addition to being based only on one file. Scalbi works flawlessly with any Go framework, and most of the time, it is faster than the framework itself, so it is a solid option for working with any Go framework. See some examples with Gin, Echo, Fiber, Chi, Beego, Revel, Iris, Buffalo, Gorilla Mux, and Martini:
+Scalbi is compatible with any framework, that is, it is universal. Scalbi is built with just pure Go and its native libraries, without using external libraries, and this makes it even faster, in addition to being based only on one file. Scalbi works flawlessly with any Go framework, and most of the time, it is faster than the framework itself, so it is a solid option for working with any Go framework. But, **Scalbi certainly works better with Fiber**, since Fiber in my opinion is the best Go framework, and working together with Scalbi, there is no better option. See some examples with Gin, Echo, Fiber, Chi, Beego, Revel, Iris, Buffalo, Gorilla Mux, and Martini:
+- **🏆 FIBER:**
+```golang
+package main
+
+import (
+	"github.com/gofiber/fiber/v2"
+	scalbi "github.com/simplyYan/Scalbi" // substitua pelo caminho correto do seu pacote
+)
+
+func main() {
+	app := fiber.New()
+
+	app.Get("/", func(c *fiber.Ctx) error {
+		s := scalbi.NewScal()
+		data := map[string]string{
+			"chave": "valor", // substitua pela sua própria chave e valor
+		}
+		return s.Server(c.SendString, data)
+	})
+
+	app.Listen(":3000")
+}
+
+```
+----------
 - **GIN:**
 ```golang
 package main
@@ -161,29 +186,6 @@ func main() {
 		return s.Server(c.Response().Writer, data)
 	})
 	e.Start(":8080")
-}
-```
-- **FIBER:**
-```golang
-package main
-
-import (
-	"github.com/gofiber/fiber/v2"
-	scalbi "github.com/simplyYan/Scalbi"
-)
-
-func main() {
-	app := fiber.New()
-	app.Static("/static", "./static")
-	app.Get("/", func(c *fiber.Ctx) error {
-		data := map[string]string{
-			"home":  "static/test.html",
-			"about": "static/about.html",
-		}
-		s := scalbi.NewScal()
-		return s.Server(c.Response().BodyWriter(), data)
-	})
-	app.Listen(":8080")
 }
 ```
 - **CHI:**
