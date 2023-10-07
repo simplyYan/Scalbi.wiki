@@ -205,7 +205,7 @@ func main() {
 			"about": "static/about.html",
 		}
 		s := scalbi.NewScal()
-		return c.SendString(s.Server(data))
+		return s.Server(data)
 	})
 
 	// Start the server on port 8080
