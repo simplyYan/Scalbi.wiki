@@ -122,7 +122,7 @@ package main
 
 import (
 	"github.com/gofiber/fiber/v2"
-	scalbi "github.com/simplyYan/Scalbi" // substitua pelo caminho correto do seu pacote
+	scalbi "github.com/simplyYan/Scalbi"
 )
 
 func main() {
